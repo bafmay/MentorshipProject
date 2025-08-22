@@ -21,13 +21,27 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.currentOrThrow
+import com.bafmay.mentorshipproject.presentation.home.HomeScreen
 import kotlinx.coroutines.delay
 import mentorshipproject.composeapp.generated.resources.Res
 import mentorshipproject.composeapp.generated.resources.ic_splash_image
 import org.jetbrains.compose.resources.painterResource
 
+class SplashScreen: Screen{
+    @Composable
+    override fun Content() {
+        val navigator = LocalNavigator.currentOrThrow
+        SplashView{
+            navigator.push(HomeScreen())
+        }
+    }
+
+}
 @Composable
-fun SplashScreen(onSplashFinished: () -> Unit) {
+fun SplashView(onSplashFinished: () -> Unit) {
     val alpha = remember { Animatable(0f) }
 
     LaunchedEffect(Unit) {
