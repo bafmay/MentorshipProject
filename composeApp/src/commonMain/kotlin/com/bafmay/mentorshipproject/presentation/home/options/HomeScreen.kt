@@ -1,4 +1,5 @@
-package com.bafmay.mentorshipproject.presentation.home
+package com.bafmay.mentorshipproject.presentation.home.options
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,11 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,52 +27,33 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.core.screen.Screen
-import cafe.adriel.voyager.navigator.tab.CurrentTab
-import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
-import cafe.adriel.voyager.navigator.tab.TabNavigator
-import com.bafmay.mentorshipproject.component.SearchBox
-import com.bafmay.mentorshipproject.component.ToggleButtonGroup
+import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.currentOrThrow
 import com.bafmay.mentorshipproject.model.dummyPopulars
+import com.bafmay.mentorshipproject.presentation.detail.DetailScreen
 import com.bafmay.mentorshipproject.presentation.home.component.PopularSection
 import com.bafmay.mentorshipproject.presentation.home.component.RecommendedSection
-import com.bafmay.mentorshipproject.presentation.navigation.FavoritesTab
-import com.bafmay.mentorshipproject.presentation.navigation.HomeTab
-import com.bafmay.mentorshipproject.presentation.navigation.ProfileTab
-import com.bafmay.mentorshipproject.presentation.navigation.ReservationsTab
 import com.bafmay.ui.Dropdown
+import com.bafmay.ui.SearchBox
+import com.bafmay.ui.ToggleButtonGroup
 import mentorshipproject.composeapp.generated.resources.Res
 import mentorshipproject.composeapp.generated.resources.ic_location
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
-class HomeScreen() : Screen{
+class HomeScreen : Screen {
     @Composable
     override fun Content() {
-        TabNavigator(HomeTab){
-            Scaffold(
-                bottomBar = {
-                    BottomNavigationBar()
-                }
-            ) { padding ->
-                CurrentTab()
-            }
-        }
-    }
-}
-@Composable
-fun BottomNavigationBar() {
-    val tabNavigator = LocalTabNavigator.current
+        val rootNavigator = LocalNavigator.currentOrThrow
 
-    NavigationBar {
-        listOf(HomeTab, ReservationsTab, FavoritesTab, ProfileTab).forEach { tab ->
-            NavigationBarItem(
-                selected = tabNavigator.current.key == tab.key,
-                onClick = { tabNavigator.current = tab },
-                icon = { Icon(tab.options.icon!!, contentDescription = tab.options.title) },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Color(0xFF196EEE),
-                    unselectedIconColor = Color(0xFFB8B8B8),
-                )
-            )
+        Column {
+            Text("Home Screen")
+            Button(
+                onClick = {
+                    // 👇 Esto empuja una pantalla nueva al rootNavigator
+                    rootNavigator.push(DetailScreen())
+                }
+            ) {
+                Text("Ir a detalle")
+            }
         }
     }
 }
@@ -83,6 +61,7 @@ fun BottomNavigationBar() {
 @Composable
 fun HomeView() {
 
+    val navigator = LocalNavigator.currentOrThrow
     var selectedFilter by remember { mutableStateOf("Hotels") }
     val items = listOf("Opción 1", "Opción 2", "Opción 3")
     val scrollState = rememberScrollState()
@@ -134,7 +113,7 @@ fun HomeView() {
         }
 
         ToggleButtonGroup(
-            options = listOf("Hotels", "Food", "Adventure", "Agua","Markets"),
+            options = listOf("Hotels", "Food", "Adventure", "Agua", "Markets"),
             selectedOption = selectedFilter,
             onOptionSelected = { selectedFilter = it },
             modifier = Modifier.padding(16.dp)
@@ -143,17 +122,14 @@ fun HomeView() {
         Spacer(modifier = Modifier.height(32.dp))
 
         PopularSection(
-            items = dummyPopulars
+            items = dummyPopulars,
+            onItemPressed = {
+                navigator.push(DetailScreen())
+            }
         )
 
         Spacer(modifier = Modifier.height(32.dp))
 
         RecommendedSection()
     }
-}
-
-@Composable
-@Preview
-fun HomeScreenPreview() {
-    HomeScreen()
 }

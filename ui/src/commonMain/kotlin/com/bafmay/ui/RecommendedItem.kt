@@ -1,4 +1,4 @@
-package com.bafmay.mentorshipproject.component
+package com.bafmay.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -21,14 +21,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import mentorshipproject.composeapp.generated.resources.Res
-import mentorshipproject.composeapp.generated.resources.ic_splash_image
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 fun RecommendedItem(
-
+    image: DrawableResource
 ) {
     Box(
         modifier = Modifier
@@ -46,7 +45,7 @@ fun RecommendedItem(
 
         ) {
             Image(
-                painter = painterResource(Res.drawable.ic_splash_image),
+                painter = painterResource(image),
                 modifier = Modifier.fillMaxWidth()
                     .height(96.dp)
                     .clip(RoundedCornerShape(12.dp)),
@@ -84,10 +83,4 @@ fun RecommendedItem(
             )
         }
     }
-}
-
-@Composable
-@Preview
-fun RecommendedItemPreview() {
-    RecommendedItem()
 }

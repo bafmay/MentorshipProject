@@ -10,11 +10,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import com.bafmay.mentorshipproject.component.IconWithText
+import com.bafmay.mentorshipproject.presentation.detail.FacilityItem
+import com.bafmay.ui.IconWithText
 
 @Composable
 fun IconTextGrid(
-    items: List<Pair<ImageVector, String>>,
+    items: List<FacilityItem>,
     modifier: Modifier = Modifier
 ) {
     LazyVerticalGrid(
@@ -28,8 +29,10 @@ fun IconTextGrid(
         userScrollEnabled = false
     ) {
         items(items.size) { index ->
-            val (icon, label) = items[index]
-            IconWithText(icon = icon, label = label)
+            val (label, image) = items[index]
+            image?.let {
+                IconWithText(icon = it, label = label)
+            }
         }
     }
 }

@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
-import com.bafmay.mentorshipproject.presentation.home.HomeScreen
+import com.bafmay.mentorshipproject.presentation.home.MainScreen
 import kotlinx.coroutines.delay
 import mentorshipproject.composeapp.generated.resources.Res
 import mentorshipproject.composeapp.generated.resources.ic_splash_image
@@ -35,7 +35,7 @@ class SplashScreen: Screen{
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
         SplashView{
-            navigator.push(HomeScreen())
+            navigator.replace(MainScreen())
         }
     }
 
@@ -45,10 +45,6 @@ fun SplashView(onSplashFinished: () -> Unit) {
     val alpha = remember { Animatable(0f) }
 
     LaunchedEffect(Unit) {
-        alpha.animateTo(
-            targetValue = 1f,
-            animationSpec = tween(durationMillis = 1000)
-        )
         delay(1500)
         onSplashFinished()
     }

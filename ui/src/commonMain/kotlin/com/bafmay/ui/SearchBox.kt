@@ -1,4 +1,4 @@
-package com.bafmay.mentorshipproject.component
+package com.bafmay.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height

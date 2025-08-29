@@ -9,15 +9,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.bafmay.mentorshipproject.component.PopularItem
-import com.bafmay.mentorshipproject.component.TitleContainer
+import com.bafmay.ui.TitleContainer
 import com.bafmay.mentorshipproject.model.Popular
+import com.bafmay.ui.PopularItem
 import mentorshipproject.composeapp.generated.resources.Res
 import mentorshipproject.composeapp.generated.resources.ic_splash_image
 
 @Composable
 fun PopularSection(
-    items : List<Popular>
+    items : List<Popular>,
+    onItemPressed: (String) -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
 
@@ -36,10 +37,12 @@ fun PopularSection(
         ) {
             items.forEach { item ->
                 PopularItem(
+                    id = item.id,
                     name = item.name,
                     rating = item.rating,
                     image = Res.drawable.ic_splash_image,
-                    isLiked = item.isLiked
+                    isLiked = item.isLiked,
+                    onPressed = { onItemPressed(item.id) }
                 )
             }
         }

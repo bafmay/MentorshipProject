@@ -9,8 +9,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.bafmay.mentorshipproject.component.RecommendedItem
-import com.bafmay.mentorshipproject.component.TitleContainer
+import com.bafmay.ui.RecommendedItem
+import com.bafmay.ui.TitleContainer
+import mentorshipproject.composeapp.generated.resources.Res
+import mentorshipproject.composeapp.generated.resources.ic_splash_image
 
 @Composable
 fun RecommendedSection() {
@@ -29,9 +31,9 @@ fun RecommendedSection() {
             horizontalArrangement = Arrangement.spacedBy(16.dp)
 
         ) {
-            RecommendedItem()
-            RecommendedItem()
-            RecommendedItem()
+            RecommendedItem(Res.drawable.ic_splash_image)
+            RecommendedItem(Res.drawable.ic_splash_image)
+            RecommendedItem(Res.drawable.ic_splash_image)
         }
 
     }

@@ -1,7 +1,8 @@
-package com.bafmay.mentorshipproject.component
+package com.bafmay.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,25 +25,26 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import mentorshipproject.composeapp.generated.resources.Res
-import mentorshipproject.composeapp.generated.resources.ic_heart
-import mentorshipproject.composeapp.generated.resources.ic_splash_image
+import mentorshipproject.ui.generated.resources.Res
+import mentorshipproject.ui.generated.resources.ic_heart
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 fun PopularItem(
+    id:String,
     name: String,
     rating: String,
     image: DrawableResource,
-    isLiked: Boolean = false
+    isLiked: Boolean = false,
+    onPressed: () -> Unit = {}
 ) {
 
     Box(
         modifier = Modifier
             .size(width = 190.dp, height = 240.dp)
             .clip(RoundedCornerShape(24.dp))
+            .clickable{ onPressed() }
     ) {
 
         Image(
@@ -115,13 +117,14 @@ fun PopularItem(
     }
 }
 
-@Composable
-@Preview
-fun PopularItemPreview() {
-    PopularItem(
-        name = "Novotel Cusco",
-        rating = "4.5",
-        image = Res.drawable.ic_splash_image,
-        isLiked = true
-    )
-}
+//@Composable
+//@Preview
+//fun PopularItemPreview() {
+//    PopularItem(
+//        id = "x",
+//        name = "Novotel Cusco",
+//        rating = "4.5",
+//        image = Res.drawable.ic_splash_image,
+//        isLiked = true
+//    )
+//}
