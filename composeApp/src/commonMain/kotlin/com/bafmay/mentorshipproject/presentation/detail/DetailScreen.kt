@@ -18,15 +18,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronLeft
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Phone
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -40,11 +34,12 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import com.bafmay.mentorshipproject.Strings
-import com.bafmay.ui.TitleContainer
+import com.bafmay.mentorshipproject.component.LoadingContent
 import com.bafmay.mentorshipproject.data.facilitiesDummyList
 import com.bafmay.mentorshipproject.presentation.detail.component.BottomFooter
 import com.bafmay.mentorshipproject.presentation.detail.component.DetailContent
 import com.bafmay.mentorshipproject.presentation.detail.component.IconTextGrid
+import com.bafmay.ui.TitleContainer
 import mentorshipproject.composeapp.generated.resources.Res
 import mentorshipproject.composeapp.generated.resources.tmp_img
 import org.jetbrains.compose.resources.painterResource
@@ -63,9 +58,14 @@ class DetailScreen : Screen {
             viewModel.loadDetail("itemId")
         }
 
-        DetailView(state = state, onBackClick = {
-            navigator.pop()
-        }, onBookNowClick = {})
+        Scaffold(
+        ) {
+            DetailView(state = state, onBackClick = {
+                navigator.pop()
+            }, onBookNowClick = {})
+
+        }
+
     }
 }
 
@@ -78,7 +78,6 @@ fun DetailView(
     when (val result = state) {
         is DetailUiState.Loading -> LoadingContent()
         is DetailUiState.Success -> {
-
             FlatDetail(result.data, onBackClick, onBookNowClick)
         }
 
@@ -165,19 +164,6 @@ fun FlatDetail(
             }
         }
 
-    }
-
-}
-
-@Composable
-fun LoadingContent() {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.3f)),
-        contentAlignment = Alignment.Center
-    ) {
-        CircularProgressIndicator(color = Color.White)
     }
 
 }

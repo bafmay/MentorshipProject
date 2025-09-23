@@ -1,4 +1,4 @@
-package com.bafmay.mentorshipproject.presentation.home.options
+package com.bafmay.mentorshipproject.presentation.home.options.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -11,14 +11,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
@@ -29,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import com.bafmay.mentorshipproject.component.LoadingContent
 import com.bafmay.mentorshipproject.model.dummyPopulars
 import com.bafmay.mentorshipproject.presentation.detail.DetailScreen
 import com.bafmay.mentorshipproject.presentation.home.component.PopularSection
@@ -38,28 +41,43 @@ import com.bafmay.ui.SearchBox
 import com.bafmay.ui.ToggleButtonGroup
 import mentorshipproject.composeapp.generated.resources.Res
 import mentorshipproject.composeapp.generated.resources.ic_location
+import org.koin.compose.viewmodel.koinViewModel
 
 class HomeScreen : Screen {
+
+
     @Composable
     override fun Content() {
-        val rootNavigator = LocalNavigator.currentOrThrow
+        val navigator = LocalNavigator.currentOrThrow
+        val viewModel: HomeViewModel = koinViewModel()
+        val state by viewModel.uiState.collectAsState()
 
-        Column {
-            Text("Home Screen")
-            Button(
-                onClick = {
-                    // 👇 Esto empuja una pantalla nueva al rootNavigator
-                    rootNavigator.push(DetailScreen())
-                }
-            ) {
-                Text("Ir a detalle")
-            }
+        LaunchedEffect(Unit) {
+            viewModel.getInformation()
         }
+
+        HomeView(
+            state = state
+        )
     }
 }
 
 @Composable
-fun HomeView() {
+fun HomeView(
+    state: HomeUiState,
+){
+    when (val result = state) {
+        is HomeUiState.Loading -> LoadingContent()
+        is HomeUiState.Success -> {
+            HomeContent()
+        }
+
+        else -> Unit
+    }
+}
+
+@Composable
+fun HomeContent() {
 
     val navigator = LocalNavigator.currentOrThrow
     var selectedFilter by remember { mutableStateOf("Hotels") }
@@ -75,8 +93,8 @@ fun HomeView() {
                         Color(0xFFFFFFFF),
                         Color(0x4C0858D0)
                     ),
-                    start = androidx.compose.ui.geometry.Offset.Zero,
-                    end = androidx.compose.ui.geometry.Offset.Infinite
+                    start = Offset.Zero,
+                    end = Offset.Infinite
                 )
             )
             .statusBarsPadding()

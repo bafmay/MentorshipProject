@@ -7,15 +7,12 @@ import com.bafmay.mentorshipproject.data.facilitiesDummyList
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import mentorshipproject.composeapp.generated.resources.Res
 import mentorshipproject.composeapp.generated.resources.tmp_img
 import org.jetbrains.compose.resources.DrawableResource
 
 class DetailViewModel : ViewModel() {
-    //    private val _state = MutableStateFlow(DetailState())
-//    val state = _state.asStateFlow()
     private val _uiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
     val uiState: StateFlow<DetailUiState> = _uiState
 

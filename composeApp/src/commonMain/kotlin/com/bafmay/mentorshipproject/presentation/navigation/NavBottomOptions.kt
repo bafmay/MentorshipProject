@@ -5,8 +5,7 @@ import cafe.adriel.voyager.navigator.Navigator
 import cafe.adriel.voyager.navigator.tab.Tab
 import cafe.adriel.voyager.navigator.tab.TabOptions
 import com.bafmay.mentorshipproject.presentation.home.options.DefaultTab
-import com.bafmay.mentorshipproject.presentation.home.options.HomeScreen
-import com.bafmay.mentorshipproject.presentation.home.options.HomeView
+import com.bafmay.mentorshipproject.presentation.home.options.home.HomeScreen
 import mentorshipproject.composeapp.generated.resources.Res
 import mentorshipproject.composeapp.generated.resources.ic_favorite
 import mentorshipproject.composeapp.generated.resources.ic_home

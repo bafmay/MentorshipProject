@@ -25,8 +25,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import mentorshipproject.ui.generated.resources.Res
-import mentorshipproject.ui.generated.resources.ic_heart
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
@@ -36,6 +34,7 @@ fun PopularItem(
     name: String,
     rating: String,
     image: DrawableResource,
+    favoriteIcon: DrawableResource,
     isLiked: Boolean = false,
     onPressed: () -> Unit = {}
 ) {
@@ -109,7 +108,7 @@ fun PopularItem(
             if (isLiked)
                 Image(
                     modifier = Modifier.size(24.dp),
-                    painter = painterResource(Res.drawable.ic_heart),
+                    painter = painterResource(favoriteIcon),
                     contentDescription = "",
                 )
 

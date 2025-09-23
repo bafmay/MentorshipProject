@@ -11,8 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.navigator.Navigator
 import cafe.adriel.voyager.navigator.tab.CurrentTab
-import cafe.adriel.voyager.navigator.tab.LocalTabNavigator
 import cafe.adriel.voyager.navigator.tab.TabNavigator
 import com.bafmay.mentorshipproject.presentation.navigation.FavoritesTab
 import com.bafmay.mentorshipproject.presentation.navigation.HomeTab
@@ -23,24 +23,29 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 class MainScreen() : Screen {
     @Composable
     override fun Content() {
-        TabNavigator(HomeTab) {
-            Scaffold(
-                bottomBar = {
-                    BottomNavigationBar()
-                }
-            ) { padding ->
-                Box(modifier = Modifier.padding(padding)) {
-                    CurrentTab()
-                }
+        TabNavigator(HomeTab) { tabNavigator ->
+            Navigator(HomeTabsContent(tabNavigator))
+        }
+    }
+}
+
+class HomeTabsContent(private val tabNavigator: TabNavigator) : Screen {
+    @Composable
+    override fun Content() {
+        Scaffold(
+            bottomBar = {
+                BottomNavigationBar(tabNavigator)
+            }
+        ) { padding ->
+            Box(modifier = Modifier.padding(padding)) {
+                CurrentTab()
             }
         }
     }
 }
 
 @Composable
-fun BottomNavigationBar() {
-    val tabNavigator = LocalTabNavigator.current
-
+fun BottomNavigationBar(tabNavigator: TabNavigator) {
     NavigationBar {
         listOf(HomeTab, ReservationsTab, FavoritesTab, ProfileTab).forEach { tab ->
             NavigationBarItem(

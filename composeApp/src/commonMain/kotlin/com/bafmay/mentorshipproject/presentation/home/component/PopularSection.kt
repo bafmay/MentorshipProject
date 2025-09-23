@@ -13,6 +13,7 @@ import com.bafmay.ui.TitleContainer
 import com.bafmay.mentorshipproject.model.Popular
 import com.bafmay.ui.PopularItem
 import mentorshipproject.composeapp.generated.resources.Res
+import mentorshipproject.composeapp.generated.resources.ic_heart
 import mentorshipproject.composeapp.generated.resources.ic_splash_image
 
 @Composable
@@ -42,6 +43,7 @@ fun PopularSection(
                     rating = item.rating,
                     image = Res.drawable.ic_splash_image,
                     isLiked = item.isLiked,
+                    favoriteIcon = Res.drawable.ic_heart,
                     onPressed = { onItemPressed(item.id) }
                 )
             }

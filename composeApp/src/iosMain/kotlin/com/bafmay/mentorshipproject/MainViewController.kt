@@ -6,4 +6,5 @@ import com.bafmay.mentorshipproject.di.initKoin
 fun MainViewController() = ComposeUIViewController(
     configure = { initKoin() }
 ) {
-    App() }
+    App()
+}
